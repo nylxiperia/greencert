@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up Python ${{ matrix.python-version }}
+        run: uv python install ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: uv sync --extra dev --extra plot --python ${{ matrix.python-version }}
+
+      - name: Lint with ruff
+        if: matrix.python-version == '3.12'
+        run: uv run --python ${{ matrix.python-version }} ruff check src tests examples
+
+      - name: Run test suite
+        run: uv run --python ${{ matrix.python-version }} pytest -q
+
+      - name: Build distributions and verify true zero-dependency stdlib check from wheel
+        if: matrix.python-version == '3.12'
+        run: |
+          uv build
+          uv run --python ${{ matrix.python-version }} python -c "import json, numpy as np; from greencert import MatsubaraData, certify_causality; freqs = np.array([0.5, 1.5, 2.5]); G = -1j * freqs / (freqs**2 + 1.0); data = MatsubaraData.from_greens(freqs, G, std=1e-3); open('ci_cert.json', 'w').write(json.dumps(certify_causality(data).to_dict()))"
+          WHL=$(ls dist/greencert-*.whl)
+          PYTHONPATH="$WHL" uv run --python ${{ matrix.python-version }} --no-project python -B -S -O -m greencert.verify_cert ci_cert.json
+          rm -f ci_cert.json

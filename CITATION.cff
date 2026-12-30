@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "greencert: Certified Causality Auditing and Causal Projection for Correlated Matsubara Green's Functions"
+message: "If you use greencert in your research, please cite this software."
+type: software
+version: "0.1.0"
+license: MIT
+repository-code: "https://github.com/nylxiperia/greencert"
+url: "https://github.com/nylxiperia/greencert"
+authors:
+  - family-names: Zhang
+    given-names: Yifan
+    orcid: "https://orcid.org/0009-0004-8686-7306"
+    affiliation: "School of Computer Science (National Pilot Software Engineering School), Beijing University of Posts and Telecommunications"
+keywords:
+  - matsubara
+  - greens-function
+  - analytic-continuation
+  - nevanlinna-pick
+  - semidefinite-programming
+  - causality
+  - quantum-monte-carlo
+  - dmft
