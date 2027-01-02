@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [
-    { name = "Yifan Zhang" },
+    { name = "Nylxi" },
 ]
 classifiers = [
     "Development Status :: 4 - Beta",
