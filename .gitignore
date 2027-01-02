@@ -1,9 +1,29 @@
+# Python
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+coverage.xml
+.ipynb_checkpoints/
 dist/
 build/
 *.egg-info/
-.pytest_cache/
-.ruff_cache/
+.eggs/
+*.egg
+
+# Editor, OS, env & local scratch
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
 scratch/

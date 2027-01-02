@@ -163,6 +163,10 @@ python -O -m greencert.verify_cert cert.json           # pure Python stdlib veri
 greencert benchmark --freqs 6 12 --dims 1 2 3
 ```
 
+## Citation
+
+If you use `greencert` in academic work, please use GitHub's **Cite this repository** button or see [CITATION.cff](https://github.com/nylxiperia/greencert/blob/main/CITATION.cff).
+
 ## License
 
 MIT License — see [LICENSE](https://github.com/nylxiperia/greencert/blob/main/LICENSE). Third-party benchmark data under `examples/data/` is redistributed under the upstream MIT license of [`josefkaufmann/ana_cont`](https://github.com/josefkaufmann/ana_cont) (see `examples/data/LICENSE`).
